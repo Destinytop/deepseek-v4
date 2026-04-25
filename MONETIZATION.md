@@ -1,8 +1,8 @@
 # DeepSeek V4 变现追踪
 
 ## 网站信息
-- **URL**: https://deepseek-v4-dtop.vercel.app
-- **域名**: deepseek-v4-dtop.vercel.app (Vercel 子域名)
+- **URL**: https://deepseek-v4-eight.vercel.app
+- **域名**: deepseek-v4-eight.vercel.app (Vercel 子域名)
 - **GitHub**: https://github.com/Destinytop/deepseek-v4
 
 ## 变现状态
