@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek API完全指南：从入门到精通 - DeepSeek V4</title>
+    <meta name="description" content="手把手教你如何使用DeepSeek API，包括认证、配额限制、常见错误处理等实用技巧。">
+    <link rel="canonical" href="https://deepseek-v4-eight.vercel.app/articles/deepseek-api-guide.html">
+    <meta name="google-site-verification" content="po2OcWbZO9eZCCbxFRRD08l4uOqG_yGh6zBgUXGXhzQ">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --accent: #FFD700;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --border: #2a2a3a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .article-header {
+            padding: 140px 0 40px;
+        }
+        .article-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: var(--bg-card);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .article-header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .article-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+        .article-content { padding-bottom: 80px; }
+        .article-content h2 {
+            font-size: 28px;
+            margin: 48px 0 20px;
+            color: var(--accent);
+        }
+        .article-content h3 {
+            font-size: 22px;
+            margin: 32px 0 16px;
+        }
+        .article-content p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        .article-content ul, .article-content ol {
+            color: var(--text-secondary);
+            margin: 16px 0 24px 24px;
+        }
+        .article-content li { margin-bottom: 8px; }
+        .highlight-box {
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        .highlight-box h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        .highlight-box p { margin-bottom: 0; }
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            overflow-x: auto;
+        }
+        .code-block code {
+            color: var(--accent);
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 14px;
+        }
+        .warning-box {
+            background: rgba(255, 100, 100, 0.1);
+            border: 1px solid #ff6464;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        .warning-box h4 {
+            color: #ff6464;
+            margin-bottom: 12px;
+        }
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .article-header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">DeepSeek V4</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../blog.html">博客</a></li>
+                <li><a href="../about.html">关于我们</a></li>
+                <li><a href="../contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="article-header">
+        <div class="container">
+            <div class="article-meta">
+                <span class="tag">开发教程</span>
+                <span class="tag">2026年4月23日</span>
+                <span class="tag">阅读时间 12 分钟</span>
+            </div>
+            <h1>DeepSeek API完全指南：从入门到精通</h1>
+            <p>手把手教你如何使用DeepSeek API，包括认证、配额限制、常见错误处理等实用技巧。</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <article class="article-content">
+            <h2>一、准备工作</h2>
+            <p>在开始使用DeepSeek API之前，你需要：</p>
+            <ol>
+                <li>拥有DeepSeek账号（访问 dev.deepseek.com）</li>
+                <li>获取API Key</li>
+                <li>了解你的API配额</li>
+            </ol>
+
+            <h3>获取API Key</h3>
+            <ol>
+                <li>登录 <strong>platform.deepseek.com</strong></li>
+                <li>进入「API Keys」页面</li>
+                <li>点击「Create API Key」创建新密钥</li>
+                <li>妥善保存生成的Key（只会显示一次！）</li>
+            </ol>
+
+            <div class="warning-box">
+                <h4>⚠️ 安全提醒</h4>
+                <p>永远不要将API Key直接暴露在前端代码中。建议使用后端服务代理，或通过环境变量管理。</p>
+            </div>
+
+            <h2>二、快速开始</h2>
+
+            <h3>Python SDK方式</h3>
+            <div class="code-block">
+                <code>
+pip install openai<br>
+<br>
+from openai import OpenAI<br>
+<br>
+client = OpenAI(<br>
+    api_key="your-deepseek-api-key",<br>
+    base_url="https://api.deepseek.com"<br>
+)<br>
+<br>
+response = client.chat.completions.create(<br>
+    model="deepseek-v4-flash",<br>
+    messages=[<br>
+        {"role": "user", "content": "你好，介绍下你自己"}<br>
+    ]<br>
+)<br>
+<br>
+print(response.choices[0].message.content)
+                </code>
+            </div>
+
+            <h3>cURL方式</h3>
+            <div class="code-block">
+                <code>
+curl https://api.deepseek.com/chat/completions \<br>
+  -H "Content-Type: application/json" \<br>
+  -H "Authorization: Bearer your-api-key" \<br>
+  -d '{<br>
+    "model": "deepseek-v4-flash",<br>
+    "messages": [<br>
+      {"role": "user", "content": "你好"}<br>
+    ]<br>
+  }'
+                </code>
+            </div>
+
+            <h2>三、模型选择</h2>
+            <p>DeepSeek V4提供两个版本：</p>
+
+            <table style="width:100%; border-collapse: collapse; margin: 16px 0;">
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <th style="padding: 12px; text-align: left;">模型</th>
+                    <th style="padding: 12px; text-align: left;">特点</th>
+                    <th style="padding: 12px; text-align: left;">适用场景</th>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 12px; color: var(--text-secondary);">deepseek-v4-flash</td>
+                    <td style="padding: 12px; color: var(--text-secondary);">速度快、成本低</td>
+                    <td style="padding: 12px; color: var(--text-secondary);">日常问答、简单任务</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; color: var(--text-secondary);">deepseek-v4-pro</td>
+                    <td style="padding: 12px; color: var(--text-secondary);">性能强、推理深</td>
+                    <td style="padding: 12px; color: var(--text-secondary);">复杂分析、代码生成</td>
+                </tr>
+            </table>
+
+            <h2>四、思考模式配置</h2>
+            <p>DeepSeek V4支持思考模式，通过<code>reasoning_effort</code>参数控制：</p>
+
+            <div class="code-block">
+                <code>
+response = client.chat.completions.create(<br>
+    model="deepseek-v4-pro",<br>
+    messages=[{"role": "user", "content": "解释量子计算原理"}],<br>
+    extra_body={<br>
+        "reasoning_effort": "high"  # low/medium/high<br>
+    }<br>
+)
+                </code>
+            </div>
+
+            <h2>五、流式输出</h2>
+            <div class="code-block">
+                <code>
+from openai import OpenAI<br>
+<br>
+client = OpenAI(<br>
+    api_key="your-api-key",<br>
+    base_url="https://api.deepseek.com"<br>
+)<br>
+<br>
+stream = client.chat.completions.create(<br>
+    model="deepseek-v4-flash",<br>
+    messages=[{"role": "user", "content": "写一首诗"}],<br>
+    stream=True<br>
+)<br>
+<br>
+for chunk in stream:<br>
+    if chunk.choices[0].delta.content:<br>
+        print(chunk.choices[0].delta.content, end="", flush=True)
+                </code>
+            </div>
+
+            <h2>六、系统提示词</h2>
+            <div class="code-block">
+                <code>
+response = client.chat.completions.create(<br>
+    model="deepseek-v4-flash",<br>
+    messages=[<br>
+        {"role": "system", "content": "你是一位专业的中文写作助手，风格简洁优雅。"},<br>
+        {"role": "user", "content": "帮我写一封商务邮件"}<br>
+    ]<br>
+)
+                </code>
+            </div>
+
+            <h2>七、配额与限制</h2>
+            <ul>
+                <li><strong>免费额度</strong>：新用户赠送一定量免费Token</li>
+                <li><strong>速率限制</strong>：根据账户等级有不同的QPS限制</li>
+                <li><strong>上下文限制</strong>：最大100万Token</li>
+                <li><strong>模型切换</strong>：支持在请求中动态指定模型</li>
+            </ul>
+
+            <h2>八、常见错误处理</h2>
+
+            <h3>错误1：AuthenticationError</h3>
+            <div class="code-block">
+                <code>
+# 检查API Key是否正确<br>
+# 确保没有多余空格<br>
+api_key = "your-key-here"  # 不要加"Bearer "前缀
+                </code>
+            </div>
+
+            <h3>错误2：RateLimitError</h3>
+            <div class="code-block">
+                <code>
+import time<br>
+import ratelimit<br>
+<br>
+@ratelimit.sleep_and_retry<br>
+@ratelimit.limits(calls=10, period=1)<br>
+def call_api():<br>
+    # 你的API调用<br>
+    pass
+                </code>
+            </div>
+
+            <h3>错误3：BadRequestError</h3>
+            <p>常见原因：</p>
+            <ul>
+                <li>输入超过最大Token限制</li>
+                <li>messages格式不正确</li>
+                <li>不支持的参数值</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>💡 最佳实践</h4>
+                <p>1. 始终添加错误处理逻辑<br>2. 实现重试机制应对临时故障<br>3. 监控API使用量避免超额<br>4. 使用环境变量管理敏感信息</p>
+            </div>
+
+            <h2>九、进阶技巧</h2>
+
+            <h3>1. 多轮对话</h3>
+            <div class="code-block">
+                <code>
+messages = [<br>
+    {"role": "system", "content": "你是股票分析助手"},<br>
+    {"role": "user", "content": "帮我分析贵州茅台"},<br>
+    {"role": "assistant", "content": "根据最新财报..."},<br>
+    {"role": "user", "content": "那五粮液呢？"}  # 模型记得上文<br>
+]
+                </code>
+            </div>
+
+            <h3>2. 函数调用（Function Calling）</h3>
+            <div class="code-block">
+                <code>
+response = client.chat.completions.create(<br>
+    model="deepseek-v4-pro",<br>
+    messages=[{"role": "user", "content": "今天北京天气如何？"}],<br>
+    tools=[{<br>
+        "type": "function",<br>
+        "function": {<br>
+            "name": "get_weather",<br>
+            "parameters": {<br>
+                "type": "object",<br>
+                "properties": {<li><br>
+                    "location": {"type": "string"}<br>
+                </li>},<br>
+                "required": ["location"]<br>
+            }<br>
+        }<br>
+    }]<br>
+)
+                </code>
+            </div>
+
+            <h2>十、总结</h2>
+            <p>DeepSeek API以其出色的性能、亲民的价格和OpenAI兼容的接口设计，正在成为越来越多开发者的选择。掌握本文内容，你已具备深度使用DeepSeek API的能力。</p>
+            <p>建议多加练习，结合实际项目探索更多高级用法。</p>
+        </article>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DeepSeek V4. All rights reserved.</p>
+            <p style="margin-top: 12px;">
+                <a href="../index.html">首页</a> | <a href="../blog.html">博客</a> | <a href="../privacy.html">隐私政策</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

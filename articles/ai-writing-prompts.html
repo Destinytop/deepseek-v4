@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI写作必备：50个高效Prompt模板 - DeepSeek V4</title>
+    <meta name="description" content="整理自真实使用场景的Prompt技巧，涵盖写作、编程、数据分析、内容创作等场景。">
+    <link rel="canonical" href="https://deepseek-v4-eight.vercel.app/articles/ai-writing-prompts.html">
+    <meta name="google-site-verification" content="po2OcWbZO9eZCCbxFRRD08l4uOqG_yGh6zBgUXGXhzQ">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --accent: #FFD700;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --border: #2a2a3a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .article-header {
+            padding: 140px 0 40px;
+        }
+        .article-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: var(--bg-card);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .article-header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .article-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+        .article-content { padding-bottom: 80px; }
+        .article-content h2 {
+            font-size: 28px;
+            margin: 48px 0 20px;
+            color: var(--accent);
+        }
+        .article-content h3 {
+            font-size: 22px;
+            margin: 32px 0 16px;
+        }
+        .article-content p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        .prompt-grid {
+            display: grid;
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .prompt-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .prompt-card h4 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .prompt-card p {
+            background: var(--bg-secondary);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            margin: 0;
+        }
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .article-header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">DeepSeek V4</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../blog.html">博客</a></li>
+                <li><a href="../about.html">关于我们</a></li>
+                <li><a href="../contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="article-header">
+        <div class="container">
+            <div class="article-meta">
+                <span class="tag">使用技巧</span>
+                <span class="tag">2026年4月22日</span>
+                <span class="tag">阅读时间 15 分钟</span>
+            </div>
+            <h1>AI写作必备：50个高效Prompt模板</h1>
+            <p>整理自真实使用场景的Prompt技巧，涵盖写作、编程、数据分析、内容创作等场景。</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <article class="article-content">
+            <h2>一、写作辅助类</h2>
+
+            <div class="prompt-grid">
+                <div class="prompt-card">
+                    <h4>1. 文章开头</h4>
+                    <p>帮我写一篇关于[主题]的文章开头，要求：1) 吸引读者注意 2) 点明核心价值 3) 自然引出正文</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>2. 标题生成</h4>
+                    <p>为[文章主题]生成10个爆款标题，要求：包含数字、使用强烈动词、激发好奇心</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>3. 结尾升华</h4>
+                    <p>为我的文章写一个有力结尾，要求：总结核心观点 + 情感升华 + 呼吁行动</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>4. 过渡优化</h4>
+                    <p>帮我优化以下两段之间的过渡句，使文章逻辑更流畅：[粘贴两段文字]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>5. 风格改写</h4>
+                    <p>将以下文字改写成[正式/轻松/商务/文艺]风格：[粘贴原文]</p>
+                </div>
+            </div>
+
+            <h2>二、商务办公类</h2>
+
+            <div class="prompt-grid">
+                <div class="prompt-card">
+                    <h4>6. 邮件撰写</h4>
+                    <p>写一封[主题]邮件，目标是[说服/通知/感谢]对方，语气[正式/友好]，包含[关键信息]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>7. 会议纪要</h4>
+                    <p>根据以下会议内容，整理一份结构化的会议纪要，包含：议题、决议、待办事项：[粘贴内容]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>8. 商业方案</h4>
+                    <p>帮我写一份[产品/项目]商业方案，包含：市场分析、竞争优势、商业模式、盈利预测</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>9. 简历优化</h4>
+                    <p>帮我优化以下简历描述，使用STAR法则量化成果：[粘贴经历]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>10. PPT大纲</h4>
+                    <p>为[演讲主题]设计一份PPT大纲，包含8-10页，注明每页的核心内容和视觉建议</p>
+                </div>
+            </div>
+
+            <h2>三、编程开发类</h2>
+
+            <div class="prompt-grid">
+                <div class="prompt-card">
+                    <h4>11. 代码解释</h4>
+                    <p>解释以下代码的功能和工作原理：[粘贴代码]，用通俗语言说明</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>12. Bug排查</h4>
+                    <p>帮我分析以下代码为什么报错：[粘贴错误信息和代码]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>13. 代码重构</h4>
+                    <p>帮我重构以下代码，提高可读性和性能：[粘贴代码]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>14. 单元测试</h4>
+                    <p>为以下函数编写单元测试用例：[粘贴函数]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>15. 架构设计</h4>
+                    <p>设计一个[系统类型]的系统架构，包含技术选型、数据库设计、接口设计</p>
+                </div>
+            </div>
+
+            <h2>四、学习教育类</h2>
+
+            <div class="prompt-grid">
+                <div class="prompt-card">
+                    <h4>16. 概念解释</h4>
+                    <p>用简单易懂的语言解释[复杂概念]，适合[初学者/专业人士]，包含生活中的类比</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>17. 学习计划</h4>
+                    <p>为我制定一个[时间周期]学习[主题]的计划，包含每周目标和资源推荐</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>18. 知识总结</h4>
+                    <p>帮我整理[课程/书籍]的核心知识点，用思维导图形式呈现</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>19. 出题练习</h4>
+                    <p>根据[章节内容]出10道练习题，包含选择题、简答题，附答案</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>20. 错题解析</h4>
+                    <p>帮我分析错题原因，并举一反三出类似题目练习：[粘贴错题]</p>
+                </div>
+            </div>
+
+            <h2>五、数据分析类</h2>
+
+            <div class="prompt-grid">
+                <div class="prompt-card">
+                    <h4>21. 数据解读</h4>
+                    <p>分析以下数据集的主要发现和趋势：[粘贴数据]，用图表思维描述</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>22. SQL生成</h4>
+                    <p>生成SQL查询：从[表名]表中，统计[条件]的数据，按[维度]分组</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>23. 图表建议</h4>
+                    <p>根据以下数据，推荐最适合的可视化图表类型：[描述数据特征]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>24. 报告撰写</h4>
+                    <p>根据以下数据，撰写一份数据分析报告，包含：背景、方法、发现、建议</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>25. 假设检验</h4>
+                    <p>分析以下两组数据差异是否显著：[粘贴数据]，并说明统计依据</p>
+                </div>
+            </div>
+
+            <h2>六、内容创作类</h2>
+
+            <div class="prompt-grid">
+                <div class="prompt-card">
+                    <h4>26. 视频脚本</h4>
+                    <p>为[时长]的[类型]视频写脚本，包含开场钩子、正文结构、结尾引导</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>27. 社交媒体</h4>
+                    <p>为[平台]写一条关于[主题]的帖子，要求：符合平台风格、带互动钩子</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>28. 产品文案</h4>
+                    <p>为[产品]写一段卖点文案，突出[核心优势]，目标用户是[人群]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>29. 品牌故事</h4>
+                    <p>为[品牌名]创作一个品牌故事，体现[价值观]，长度约500字</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>30. 营销邮件</h4>
+                    <p>写一封[促销/ newsletter/ 召回]邮件，推动[目标行为]，包含个性化元素</p>
+                </div>
+            </div>
+
+            <h2>七、生活实用类</h2>
+
+            <div class="prompt-grid">
+                <div class="prompt-card">
+                    <h4>31. 旅行规划</h4>
+                    <p>帮我规划[天数]的[目的地]旅行，包含必去景点、美食推荐、交通建议</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>32. 食谱生成</h4>
+                    <p>根据以下食材[食材列表]，推荐3道菜的做法</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>33. 健身计划</h4>
+                    <p>为[目标]制定一个[周期]的健身计划，考虑[体能基础]</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>34. 礼物推荐</h4>
+                    <p>为[对象]推荐[价位]的礼物，兴趣是[爱好]，要求有创意</p>
+                </div>
+                <div class="prompt-card">
+                    <h4>35. 时间管理</h4>
+                    <p>帮我优化一天的时间安排，要完成[任务列表]，兼顾[特殊需求]</p>
+                </div>
+            </div>
+
+            <h2>八、Prompt进阶技巧</h2>
+
+            <h3>1. 结构化Prompt模板</h3>
+            <div class="prompt-card">
+                <h4>角色 + 任务 + 要求 + 示例</h4>
+                <p>你是一位[专业角色]，请帮我[具体任务]，要求：[标准]，例如：[示例]</p>
+            </div>
+
+            <h3>2. 迭代优化法</h3>
+            <p>不要期望一次生成完美答案，采用"生成→反馈→优化"的循环：</p>
+            <ul>
+                <li>第一轮：获取大致框架</li>
+                <li>第二轮：补充细节</li>
+                <li>第三轮：润色优化</li>
+            </ul>
+
+            <h3>3. 限制条件法</h3>
+            <p>通过明确限制获得更精准的答案：</p>
+            <ul>
+                <li>字数限制："用200字解释..."</li>
+                <li>格式限制："用表格呈现..."</li>
+                <li>风格限制："用鲁迅风格改写..."</li>
+            </ul>
+
+            <h2>结语</h2>
+            <p>好的Prompt是AI工具发挥最大价值的关键。建议收藏本文，在实际使用中不断调整，找到最适合你的表达方式。记住：AI越了解你的需求，输出质量就越高。</p>
+        </article>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DeepSeek V4. All rights reserved.</p>
+            <p style="margin-top: 12px;">
+                <a href="../index.html">首页</a> | <a href="../blog.html">博客</a> | <a href="../privacy.html">隐私政策</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

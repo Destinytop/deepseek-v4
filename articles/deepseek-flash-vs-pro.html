@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek Flash vs Pro版本：如何选择 - DeepSeek V4</title>
+    <meta name="description" content="详细对比DeepSeek Flash与Pro版本在性能、速度、成本上的差异，并给出不同场景的选择建议。">
+    <link rel="canonical" href="https://deepseek-v4-eight.vercel.app/articles/deepseek-flash-vs-pro.html">
+    <meta name="google-site-verification" content="po2OcWbZO9eZCCbxFRRD08l4uOqG_yGh6zBgUXGXhzQ">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --accent: #FFD700;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --border: #2a2a3a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .article-header {
+            padding: 140px 0 40px;
+        }
+        .article-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: var(--bg-card);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .article-header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .article-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+        .article-content { padding-bottom: 80px; }
+        .article-content h2 {
+            font-size: 28px;
+            margin: 48px 0 20px;
+            color: var(--accent);
+        }
+        .article-content h3 {
+            font-size: 22px;
+            margin: 32px 0 16px;
+        }
+        .article-content p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        .article-content ul, .article-content ol {
+            color: var(--text-secondary);
+            margin: 16px 0 24px 24px;
+        }
+        .article-content li { margin-bottom: 8px; }
+        .comparison-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 24px 0;
+        }
+        .version-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+        .version-card.pro {
+            border-color: var(--accent);
+        }
+        .version-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+        .version-card h3 span {
+            background: var(--accent);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .version-card p {
+            font-size: 14px;
+        }
+        .price-tag {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 16px 0;
+        }
+        .price-tag small {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+        .highlight-box {
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        .highlight-box h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        .highlight-box p { margin-bottom: 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+        th {
+            background: var(--bg-secondary);
+            color: var(--accent);
+        }
+        td { color: var(--text-secondary); }
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .article-header h1 { font-size: 28px; }
+            .comparison-box { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">DeepSeek V4</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../blog.html">博客</a></li>
+                <li><a href="../about.html">关于我们</a></li>
+                <li><a href="../contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="article-header">
+        <div class="container">
+            <div class="article-meta">
+                <span class="tag">选择指南</span>
+                <span class="tag">2026年4月20日</span>
+                <span class="tag">阅读时间 6 分钟</span>
+            </div>
+            <h1>DeepSeek Flash vs Pro版本：如何选择</h1>
+            <p>详细对比DeepSeek Flash与Pro版本在性能、速度、成本上的差异，并给出不同场景的选择建议。</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <article class="article-content">
+            <h2>一、版本概览</h2>
+            <p>DeepSeek V4提供两个版本，它们针对不同场景优化，各有侧重。理解两者差异，才能做出最优选择。</p>
+
+            <div class="comparison-box">
+                <div class="version-card">
+                    <h3>Flash <span>轻量版</span></h3>
+                    <div class="price-tag">$0.5<small>/百万Token</small></div>
+                    <p>参数更小、响应更快、成本更低，适合简单任务和大规模调用。</p>
+                </div>
+                <div class="version-card pro">
+                    <h3>Pro <span>旗舰版</span></h3>
+                    <div class="price-tag">$2<small>/百万Token</small></div>
+                    <p>性能更强、推理更深、效果更准，适合复杂任务和关键场景。</p>
+                </div>
+            </div>
+
+            <h2>二、核心差异对比</h2>
+
+            <table>
+                <tr>
+                    <th>维度</th>
+                    <th>Flash</th>
+                    <th>Pro</th>
+                </tr>
+                <tr>
+                    <td>响应速度</td>
+                    <td>极快 (&lt;1秒)</td>
+                    <td>较快 (1-3秒)</td>
+                </tr>
+                <tr>
+                    <td>复杂推理</td>
+                    <td>基础</td>
+                    <td>深度</td>
+                </tr>
+                <tr>
+                    <td>代码生成</td>
+                    <td>良好</td>
+                    <td>优秀</td>
+                </tr>
+                <tr>
+                    <td>多轮对话记忆</td>
+                    <td>有限</td>
+                    <td>更强</td>
+                </tr>
+                <tr>
+                    <td>长文本处理</td>
+                    <td>支持</td>
+                    <td>更优</td>
+                </tr>
+                <tr>
+                    <td>思考模式</td>
+                    <td>不支持</td>
+                    <td>支持</td>
+                </tr>
+            </table>
+
+            <h2>三、场景化选择建议</h2>
+
+            <h3>✅ 选择 Flash 的场景</h3>
+
+            <div class="highlight-box">
+                <h4>日常问答与聊天</h4>
+                <p>简单的问答、闲聊、知识查询等不需要深度推理的场景。</p>
+            </div>
+
+            <ul>
+                <li>客服机器人（高并发场景）</li>
+                <li>文本润色、格式转换</li>
+                <li>简单翻译、摘要</li>
+                <li>批量数据处理</li>
+                <li>内容分类、标签生成</li>
+                <li>实时性要求高的应用</li>
+            </ul>
+
+            <h3>✅ 选择 Pro 的场景</h3>
+
+            <div class="highlight-box">
+                <h4>复杂推理与分析</h4>
+                <p>需要深入分析、多步推理的任务，Pro版能提供更准确的结果。</p>
+            </div>
+
+            <ul>
+                <li>复杂代码开发、调试</li>
+                <li>长文档深度分析</li>
+                <li>数学证明、逻辑推理</li>
+                <li>创意写作（长篇内容）</li>
+                <li>关键业务决策支持</li>
+                <li>Agent系统后端</li>
+            </ul>
+
+            <h2>四、成本效益分析</h2>
+
+            <h3>实际案例</h3>
+            <p>假设每月处理1000万Token：</p>
+            <ul>
+                <li><strong>全部使用Flash</strong>：$5/月</li>
+                <li><strong>全部使用Pro</strong>：$20/月</li>
+                <li><strong>混合使用（80% Flash + 20% Pro）</strong>：$6/月</li>
+            </ul>
+
+            <h3>最佳策略</h3>
+            <p>采用智能路由方式：</p>
+            <ol>
+                <li>先用Flash处理简单任务</li>
+                <li>复杂任务交给Pro处理</li>
+                <li>根据效果动态调整比例</li>
+            </ol>
+
+            <h2>五、API调用示例</h2>
+
+            <h3>Flash调用</h3>
+            <pre style="background: var(--bg-secondary); padding: 16px; border-radius: 8px; overflow-x: auto; margin: 16px 0;">
+<code style="color: var(--accent);">
+response = client.chat.completions.create(
+    model="deepseek-v4-flash",
+    messages=[{"role": "user", "content": "今天天气怎么样？"}]
+)
+</code></pre>
+
+            <h3>Pro调用</h3>
+            <pre style="background: var(--bg-secondary); padding: 16px; border-radius: 8px; overflow-x: auto; margin: 16px 0;">
+<code style="color: var(--accent);">
+response = client.chat.completions.create(
+    model="deepseek-v4-pro",
+    messages=[{"role": "user", "content": "分析这段代码的性能瓶颈..."}],
+    extra_body={"reasoning_effort": "high"}
+)
+</code></pre>
+
+            <h2>六、思考模式说明</h2>
+            <p>Pro版本支持思考模式（reasoning_effort参数），适用于：</p>
+            <ul>
+                <li>数学问题逐步推导</li>
+                <li>代码逻辑分析</li>
+                <li>需要展示推理过程的任务</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>💡 一句话总结</h4>
+                <p>简单任务用Flash省成本，复杂任务用Pro保质量。最佳实践是智能混合使用。</p>
+            </div>
+
+            <h2>七、迁移指南</h2>
+            <p>如果你正在使用旧版DeepSeek API：</p>
+            <ul>
+                <li><code>deepseek-chat</code> → <code>deepseek-v4-flash</code></li>
+                <li><code>deepseek-reasoner</code> → <code>deepseek-v4-pro</code></li>
+            </ul>
+            <p>旧接口将于2026年7月24日停用，请尽快迁移。</p>
+        </article>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DeepSeek V4. All rights reserved.</p>
+            <p style="margin-top: 12px;">
+                <a href="../index.html">首页</a> | <a href="../blog.html">博客</a> | <a href="../privacy.html">隐私政策</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
