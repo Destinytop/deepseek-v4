@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - DeepSeek V4</title>
-    <link rel="canonical" href="https://deepseek-v4-eight.vercel.app/contact.html">
+    <title>Contact Us - DeepSeek V4</title>
+    <meta name="description" content="Get in touch with DeepSeek V4. Contact us for questions about AI tools, content collaboration, or partnership opportunities.">
+    <link rel="canonical" href="https://www.deepseekv.com/contact.html">
     <meta name="google-site-verification" content="po2OcWbZO9eZCCbxFRRD08l4uOqG_yGh6zBgUXGXhzQ">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,39 +31,110 @@
         nav { margin-bottom: 40px; }
         nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
         h1 { font-size: 36px; margin-bottom: 24px; }
+        h2 { font-size: 24px; margin: 32px 0 16px; color: var(--accent); }
         p { color: var(--text-secondary); margin-bottom: 16px; }
         .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 20px 0; }
         .contact-item { margin: 16px 0; }
         .contact-label { color: var(--accent); font-weight: 500; }
+        .contact-value { color: var(--text-primary); font-size: 18px; }
+        .contact-link { color: var(--accent); text-decoration: none; }
+        .contact-link:hover { text-decoration: underline; }
+        .footer-links { margin-top: 12px; }
+        .footer-links a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 14px;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(255, 215, 0, 0.4);
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <nav>
-            <a href="index.html">← 返回首页</a>
+            <a href="index.html">Back to Home</a>
         </nav>
 
         <h1>Contact Us</h1>
 
         <div class="card">
+            <h2>Get in Touch</h2>
+            <p>We'd love to hear from you. Whether you have questions about our content, want to collaborate, or are interested in promoting your AI products, feel free to reach out.</p>
+        </div>
+
+        <div class="card">
             <div class="contact-item">
-                <span class="contact-label">📧 Email:</span>
-                <span>contact@deepseek-v4-eight.vercel.app</span>
+                <span class="contact-label">Email:</span>
+                <span class="contact-value">
+                    <a href="mailto:contact@deepseekv.com" class="contact-link">contact@deepseekv.com</a>
+                </span>
             </div>
             <div class="contact-item">
-                <span class="contact-label">🌐 Website:</span>
-                <span>https://deepseek-v4-eight.vercel.app</span>
+                <span class="contact-label">Website:</span>
+                <span class="contact-value">
+                    <a href="https://www.deepseekv.com" class="contact-link">www.deepseekv.com</a>
+                </span>
             </div>
         </div>
 
         <div class="card">
-            <h2>Contact Info</h2>
-            <p>If you have any questions about our content, or want to cooperate to promote your AI products, welcome to contact us via the email above.</p>
-            <p>We usually respond within 1-3 business days.</p>
+            <h2>Contact Form</h2>
+            <p>Fill out the form below and we'll get back to you within 1-3 business days.</p>
+            <form action="mailto:contact@deepseekv.com" method="POST" enctype="text/plain">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Your message..."></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
         </div>
 
         <footer style="margin-top: 40px; color: var(--text-secondary); font-size: 14px;">
             <p>&copy; 2026 DeepSeek V4. All rights reserved.</p>
+            <p class="footer-links">
+                <a href="index.html">Home</a> | <a href="blog.html">Blog</a> | <a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a>
+            </p>
         </footer>
     </div>
 </body>
